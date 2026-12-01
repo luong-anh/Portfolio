@@ -485,6 +485,15 @@ a:focus-visible,
     line-height: 1.8;
   }
 
+  .byline-emails,
+  .byline-links {
+    display: block;
+  }
+
+  .byline-sep {
+    display: none;
+  }
+
   .byline-location .sep {
     display: none;
   }
