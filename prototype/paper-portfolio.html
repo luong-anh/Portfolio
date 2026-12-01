@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anh Luong — Paper Portfolio (prototype)</title>
+<!--
+  PROTOTYPE — throwaway.
+  Question: which layout, furniture level, and voice make the academic-paper
+  metaphor feel intentional without hurting scanability?
+  Three presets via ?variant=A|B|C, plus axis overrides:
+  ?layout=two-col|single|margin&furniture=light|medium&voice=first|third
+  Content is real (from Anh's resume). The Mission Control visual is a
+  placeholder mock, not a screenshot.
+-->
+<style>
+  :root {
+    --desk: #e9e3d6;
+    --paper: #fbf8ef;
+    --ink: #1b1b1b;
+    --muted: #5d5a52;
+    --faint: #8a867c;
+    --rule: #c9c1af;
+    --accent: #7a1f1f;
+    --link: #1d4f7a;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--desk); }
+
+  body {
+    margin: 0;
+    padding: 48px 24px 164px;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.15em;
+  }
+  a:hover { color: var(--accent); }
+
+  .paper {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 56px 64px 48px;
+    background: var(--paper);
+    border-top: 3px solid var(--ink);
+    box-shadow: 0 2px 6px rgba(30, 25, 15, 0.12), 0 18px 50px rgba(30, 25, 15, 0.16);
+  }
+
+  /* ---------- Title block ---------- */
+
+  .title-block {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .preprint {
+    margin: 0 0 1.1rem;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .paper-title {
+    margin: 0;
+    font-size: clamp(2.3rem, 5vw, 3.4rem);
+    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .paper-subtitle {
+    margin: 0.55rem 0 1.1rem;
+    font-size: 1.12rem;
+    font-style: italic;
+    color: #3c3c3c;
+  }
+
+  .byline {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: #444;
+  }
+  .byline .sep { margin: 0 0.35em; color: #a09a8c; }
+
+  .title-block::after {
+    content: "";
+    display: block;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    height: 3px;
+  }
+
+  /* ---------- Abstract ---------- */
+
+  .abstract-block {
+    max-width: 800px;
+    margin: 0 auto 2.2rem;
+  }
+
+  .abstract-heading {
+    margin: 0 0 0.45rem;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .abstract-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.62;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  body[data-voice="third"] .abstract-text[data-voice-text="first"],
+  body[data-voice="first"] .abstract-text[data-voice-text="third"] {
+    display: none;
+  }
+
+  .keywords,
+  .availability {
+    margin: 0.85rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #4a4a4a;
+  }
+
+  .keywords-label,
+  .availability-label {
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  /* ---------- Sections ---------- */
+
+  .section { margin: 0 0 1.9rem; }
+
+  .section h2 {
+    margin: 0 0 0.65rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    break-after: avoid;
+  }
+
+  .section-number {
+    margin-right: 0.45em;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .entry { margin-bottom: 1rem; break-inside: avoid; }
+
+  .entry-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .entry-title { font-weight: 700; font-size: 0.95rem; }
+
+  .entry-date {
+    flex: none;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .entry-org {
+    margin: 0.1rem 0 0.4rem;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: #444;
+  }
+
+  .entry ul {
+    margin: 0.3rem 0 0 1.1rem;
+    padding: 0;
+  }
+
+  .entry li {
+    margin: 0 0 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .coursework {
+    margin: 0.3rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #444;
+  }
+
+  .small-caps {
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  /* ---------- Figure ---------- */
+
+  .paper-figure {
+    margin: 0 0 1.1rem;
+    break-inside: avoid;
+  }
+
+  .figure-frame {
+    overflow: hidden;
+    border: 1px solid #b9b09c;
+    background: #151515;
+    line-height: 0;
+  }
+
+  .figure-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .paper-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #3f3f3f;
+  }
+
+  .fig-label { font-weight: 700; }
+
+  body[data-furniture="light"] .fig-label-medium { display: none; }
+  body[data-furniture="medium"] .fig-label-light { display: none; }
+
+  .additional-work {
+    margin: 0.75rem 0 0;
+    padding-top: 0.55rem;
+    border-top: 1px dotted var(--rule);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: #3f3f3f;
+  }
+
+  /* ---------- Skills ---------- */
+
+  .skills {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.3rem 0.9rem;
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .skills dt {
+    font-variant: small-caps;
+    letter-spacing: 0.03em;
+    color: #333;
+  }
+
+  .skills dd { margin: 0; }
+
+  /* ---------- References ---------- */
+
+  .references ol {
+    margin: 0.2rem 0 0 1.2rem;
+    padding: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .references li { margin-bottom: 0.2rem; }
+
+  /* ---------- Margin rail (only used in the margin layout) ---------- */
+
+  .margin-notes { display: none; }
+
+  .margin-notes .rail-block { margin-bottom: 1.2rem; }
+
+  .rail-heading {
+    margin: 0 0 0.3rem;
+    padding-bottom: 0.18rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .margin-notes p {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: #4a4a4a;
+  }
+
+  .margin-notes .contents {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.76rem;
+    line-height: 1.7;
+  }
+
+  /* ---------- Footer ---------- */
+
+  .paper-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--ink);
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Layout: two-column paper ---------- */
+
+  body[data-layout="two-col"] .paper-body {
+    column-count: 2;
+    column-gap: 2.5rem;
+  }
+
+  body[data-layout="two-col"] .abstract-block { max-width: 820px; }
+
+  body[data-layout="two-col"] .paper-body .section { break-inside: auto; }
+
+  /* ---------- Layout: single-column preprint ---------- */
+
+  body[data-layout="single"] .paper {
+    max-width: 780px;
+    padding: 60px 64px;
+  }
+
+  body[data-layout="single"] .abstract-block { max-width: none; }
+
+  body[data-layout="single"] .paper-body { font-size: 1.02rem; }
+
+  body[data-layout="single"] .abstract-text { font-size: 1rem; }
+
+  /* ---------- Layout: annotated margin ---------- */
+
+  body[data-layout="margin"] .paper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    grid-template-areas:
+      "title title"
+      "abstract margin"
+      "body margin"
+      "footer footer";
+    column-gap: 3rem;
+    max-width: 1040px;
+  }
+
+  body[data-layout="margin"] .title-block   { grid-area: title; }
+  body[data-layout="margin"] .abstract-block { grid-area: abstract; max-width: none; }
+  body[data-layout="margin"] .paper-body     { grid-area: body; }
+  body[data-layout="margin"] .paper-footer   { grid-area: footer; }
+
+  body[data-layout="margin"] .margin-notes {
+    display: block;
+    grid-area: margin;
+    align-self: start;
+  }
+
+  body[data-layout="margin"] .abstract-block .keywords,
+  body[data-layout="margin"] .abstract-block .availability {
+    display: none;
+  }
+
+  /* ---------- Furniture levels ---------- */
+
+  body[data-furniture="light"] .preprint,
+  body[data-furniture="light"] .abstract-block .keywords,
+  body[data-furniture="light"] .abstract-block .availability,
+  body[data-furniture="light"] .rail-keywords,
+  body[data-furniture="light"] .rail-availability,
+  body[data-furniture="light"] .references,
+  body[data-furniture="light"] .section-number,
+  body[data-furniture="light"] .footer-preprint,
+  body[data-furniture="light"] .rail-references {
+    display: none;
+  }
+
+  body[data-furniture="light"] .paper-footer { justify-content: flex-end; }
+
+  /* ---------- Prototype chrome ---------- */
+
+  .proto-badge {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 100;
+    padding: 4px 8px;
+    border: 1px dashed #f4f0e6;
+    border-radius: 3px;
+    background: #141414;
+    color: #f4f0e6;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    opacity: 0.88;
+  }
+
+  .proto-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 100;
+    width: min(780px, calc(100vw - 24px));
+    transform: translateX(-50%);
+    padding: 10px 12px;
+    border: 1px solid #3a3a3a;
+    border-radius: 12px;
+    background: #141414;
+    color: #f4f0e6;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    font-family: var(--sans);
+    font-size: 12px;
+  }
+
+  .proto-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .proto-arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #444;
+    border-radius: 50%;
+    background: #262626;
+    color: #f4f0e6;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .proto-arrow:hover { border-color: #8a8a8a; }
+
+  .proto-label {
+    flex: 1;
+    text-align: center;
+    letter-spacing: 0.01em;
+  }
+  .proto-label strong { color: #f0c46a; }
+
+  .proto-state {
+    margin: 3px 0 8px;
+    text-align: center;
+    color: #a8a8a8;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .proto-hint {
+    margin-left: 6px;
+    color: #6f6f6f;
+  }
+
+  .proto-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+  }
+
+  .proto-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .proto-group-label {
+    margin-right: 2px;
+    color: #8f8f8f;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .proto-btn {
+    padding: 3px 7px;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    background: #262626;
+    color: #ddd;
+    font: inherit;
+    font-size: 10.5px;
+    cursor: pointer;
+  }
+  .proto-btn:hover { border-color: #777; }
+  .proto-btn[aria-pressed="true"] {
+    border-color: #f4f0e6;
+    background: #f4f0e6;
+    color: #111;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 980px) {
+    body[data-layout="two-col"] .paper-body { column-count: 1; }
+
+    body[data-layout="margin"] .paper {
+      display: block;
+      max-width: 780px;
+    }
+
+    body[data-layout="margin"] .margin-notes {
+      display: block;
+      margin: 0 0 1.6rem;
+      padding: 0.8rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+
+  @media (max-width: 720px) {
+    body { padding: 0 0 176px; }
+
+    .paper {
+      padding: 34px 22px 30px;
+      border-top-width: 2px;
+      box-shadow: none;
+    }
+
+    .proto-badge { top: 8px; left: 8px; }
+
+    .byline { font-size: 0.75rem; }
+
+    .entry-head { display: block; }
+    .entry-date { display: block; margin-top: 0.1rem; }
+
+    .paper-footer { flex-direction: column; gap: 0.3rem; }
+
+    .proto-bar { bottom: 8px; padding: 8px 9px; }
+    .proto-controls { gap: 4px 8px; }
+    .proto-hint { display: none; }
+  }
+
+  /* ---------- Print: the page is the paper ---------- */
+
+  @media print {
+    html,
+    body { background: #fff; }
+
+    body {
+      padding: 0;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    .paper {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border-top: 0;
+      background: #fff;
+      box-shadow: none;
+    }
+
+    .proto-badge,
+    .proto-bar,
+    .print-link { display: none !important; }
+
+    a { color: #000; text-decoration: none; }
+
+    .paper-figure,
+    .entry { break-inside: avoid; }
+
+    .section h2 { break-after: avoid; }
+
+    body[data-layout="two-col"] .paper-body {
+      column-count: 2;
+      column-gap: 8mm;
+    }
+
+    body[data-layout="single"] .paper-body,
+    body[data-layout="margin"] .paper-body {
+      column-count: 1;
+    }
+
+    body[data-layout="margin"] .paper,
+    body[data-layout="margin"] .margin-notes {
+      display: block;
+    }
+
+    body[data-layout="margin"] .margin-notes { display: none; }
+
+    @page { margin: 18mm; }
+  }
+</style>
+</head>
+<body data-variant="A" data-layout="two-col" data-furniture="medium" data-voice="third">
+  <div class="proto-badge" aria-hidden="true">PROTOTYPE</div>
+
+  <main class="paper" id="paper">
+    <header class="title-block">
+      <p class="preprint">Preprint · November 2026</p>
+      <h1 class="paper-title">Anh Luong</h1>
+      <p class="paper-subtitle">Building systems from the socket layer up</p>
+      <p class="byline">
+        B.S. Software Engineering, San Jose State University
+        <span class="sep">·</span>
+        <a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/luong-anh" target="_blank" rel="noopener">GitHub</a>
+        <span class="sep">·</span>
+        <a href="https://linkedin.com/in/luonganh0128" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="sep">·</span>
+        <a href="#" class="print-link" onclick="window.print(); return false;">PDF</a>
+      </p>
+    </header>
+
+    <section class="abstract-block" aria-labelledby="abstract-heading">
+      <h2 class="abstract-heading" id="abstract-heading">Abstract</h2>
+      <p class="abstract-text" data-voice-text="third">
+        Anh Luong is a software engineering student at San Jose State University. He builds
+        systems from the socket layer up: a multithreaded HTTP/1.1 server in C++, firmware for
+        an automated water tap, and mission-control tooling for SJSU Robotics&rsquo; University
+        Rover Challenge team. His work sits where low-level correctness meets the people who
+        have to use the thing. He is seeking a Summer 2027 software engineering internship.
+      </p>
+      <p class="abstract-text" data-voice-text="first">
+        I&rsquo;m a software engineering student at San Jose State University. I build systems
+        from the socket layer up: a multithreaded HTTP/1.1 server in C++, firmware for an
+        automated water tap, and mission-control tooling for SJSU Robotics&rsquo; University
+        Rover Challenge team. My work sits where low-level correctness meets the people who
+        have to use the thing. I&rsquo;m looking for a Summer 2027 software engineering internship.
+      </p>
+      <p class="keywords">
+        <span class="keywords-label">Keywords:</span>
+        systems programming · distributed systems · embedded firmware · full-stack development · robotics
+      </p>
+      <p class="availability">
+        <span class="availability-label">Availability:</span>
+        Summer 2027 software engineering internship
+      </p>
+    </section>
+
+    <aside class="margin-notes" aria-label="Margin notes">
+      <div class="rail-block rail-keywords">
+        <p class="rail-heading">Keywords</p>
+        <p>systems programming · distributed systems · embedded firmware · full-stack development · robotics</p>
+      </div>
+      <div class="rail-block rail-availability">
+        <p class="rail-heading">Availability</p>
+        <p>Summer 2027 software engineering internship.</p>
+      </div>
+      <div class="rail-block">
+        <p class="rail-heading">Contents</p>
+        <ol class="contents">
+          <li><a href="#selected-work">Selected Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Technical Skills</a></li>
+          <li class="rail-references"><a href="#references">References</a></li>
+        </ol>
+      </div>
+      <div class="rail-block">
+        <p class="rail-heading">Note</p>
+        <p>A one-page portfolio, typeset as a preprint.</p>
+      </div>
+    </aside>
+
+    <div class="paper-body">
+      <section class="section" id="selected-work" aria-labelledby="selected-work-heading">
+        <h2 id="selected-work-heading"><span class="section-number">1</span> Selected Work</h2>
+
+        <figure class="paper-figure">
+          <div class="figure-frame" role="img" aria-label="Mock of the Mission Control interface: a dark dashboard with mission notes, a note editor, and telemetry panels.">
+            <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="800" height="500" fill="#171717"/>
+
+              <rect width="800" height="46" fill="#212121"/>
+              <text x="20" y="29" fill="#ece6d8" font-family="monospace" font-size="13" letter-spacing="1.5">MISSION CONTROL</text>
+              <circle cx="590" cy="23" r="4" fill="#7ecf8a"/>
+              <text x="600" y="27" fill="#b9b9b9" font-family="monospace" font-size="10">LINK 42 ms</text>
+              <circle cx="672" cy="23" r="4" fill="#e0b35a"/>
+              <text x="682" y="27" fill="#b9b9b9" font-family="monospace" font-size="10">BAT 87%</text>
+              <rect x="742" y="14" width="46" height="18" rx="3" fill="none" stroke="#c85a5a"/>
+              <text x="765" y="27" fill="#c85a5a" font-family="monospace" font-size="9" text-anchor="middle">E-STOP</text>
+
+              <rect x="0" y="46" width="180" height="454" fill="#1d1d1d"/>
+              <text x="16" y="72" fill="#8f8f8f" font-family="monospace" font-size="9" letter-spacing="1.2">MISSION NOTES</text>
+              <rect x="8" y="84" width="164" height="34" rx="3" fill="#2a2a2a"/>
+              <rect x="16" y="92" width="6" height="6" fill="#e0b35a"/>
+              <text x="30" y="98" fill="#e6e6e6" font-family="monospace" font-size="10">Traverse to Site B</text>
+              <text x="30" y="110" fill="#8f8f8f" font-family="monospace" font-size="8">Autosaved 12s ago</text>
+              <text x="16" y="142" fill="#b9b9b9" font-family="monospace" font-size="10">Sample cache check</text>
+              <text x="16" y="166" fill="#b9b9b9" font-family="monospace" font-size="10">Arm sequence</text>
+              <text x="16" y="190" fill="#b9b9b9" font-family="monospace" font-size="10">Drive calibration</text>
+              <text x="16" y="214" fill="#b9b9b9" font-family="monospace" font-size="10">Site B checklist</text>
+              <line x1="16" y1="234" x2="164" y2="234" stroke="#333"/>
+              <text x="16" y="256" fill="#6f6f6f" font-family="monospace" font-size="8" letter-spacing="1">SYNC</text>
+              <circle cx="22" cy="272" r="3" fill="#7ecf8a"/>
+              <text x="32" y="275" fill="#9a9a9a" font-family="monospace" font-size="9">Socket.IO connected</text>
+              <circle cx="22" cy="292" r="3" fill="#7ecf8a"/>
+              <text x="32" y="295" fill="#9a9a9a" font-family="monospace" font-size="9">Queue 0 · Retry 0</text>
+              <circle cx="22" cy="312" r="3" fill="#e0b35a"/>
+              <text x="32" y="315" fill="#9a9a9a" font-family="monospace" font-size="9">Commit check: drift</text>
+
+              <rect x="180" y="46" width="420" height="454" fill="#191919"/>
+              <text x="200" y="72" fill="#8f8f8f" font-family="monospace" font-size="9" letter-spacing="1.2">MISSION NOTES / TRAVERSE TO SITE B</text>
+              <rect x="200" y="84" width="380" height="26" rx="3" fill="#232323"/>
+              <text x="210" y="101" fill="#7ecf8a" font-family="monospace" font-size="9">● Synced</text>
+              <text x="500" y="101" fill="#8f8f8f" font-family="monospace" font-size="9" text-anchor="end">Autosaved 12s ago</text>
+              <rect x="200" y="124" width="380" height="1" fill="#2f2f2f"/>
+              <text x="200" y="148" fill="#e6e6e6" font-family="monospace" font-size="11">Traverse to Site B</text>
+              <text x="200" y="168" fill="#b9b9b9" font-family="monospace" font-size="9">Follow the marked ridge east, then hold at the</text>
+              <text x="200" y="182" fill="#b9b9b9" font-family="monospace" font-size="9">cache waypoint. Confirm battery margin before</text>
+              <text x="200" y="196" fill="#b9b9b9" font-family="monospace" font-size="9">the descent. Keep the emergency stop clear.</text>
+              <rect x="200" y="216" width="370" height="1" fill="#2f2f2f"/>
+              <text x="200" y="240" fill="#e0b35a" font-family="monospace" font-size="9">▸ Note</text>
+              <text x="200" y="262" fill="#b9b9b9" font-family="monospace" font-size="9">The east ridge has loose gravel. Driver should</text>
+              <text x="200" y="276" fill="#b9b9b9" font-family="monospace" font-size="9">switch to low gear before the 12° descent.</text>
+              <rect x="200" y="296" width="370" height="1" fill="#2f2f2f"/>
+              <text x="200" y="320" fill="#e0b35a" font-family="monospace" font-size="9">▸ Checklist</text>
+              <rect x="204" y="332" width="8" height="8" fill="none" stroke="#7ecf8a"/>
+              <text x="220" y="340" fill="#9a9a9a" font-family="monospace" font-size="9">Battery above 60%</text>
+              <rect x="204" y="350" width="8" height="8" fill="none" stroke="#7ecf8a"/>
+              <text x="220" y="358" fill="#9a9a9a" font-family="monospace" font-size="9">Signal above -70 dBm</text>
+              <rect x="204" y="368" width="8" height="8" fill="none" stroke="#7ecf8a"/>
+              <text x="220" y="376" fill="#9a9a9a" font-family="monospace" font-size="9">Emergency stop reachable</text>
+              <rect x="200" y="394" width="370" height="1" fill="#2f2f2f"/>
+              <text x="200" y="418" fill="#6f6f6f" font-family="monospace" font-size="8">LAST EDIT 00:12 AGO · 4 COLLABORATORS</text>
+
+              <rect x="600" y="46" width="200" height="454" fill="#1d1d1d"/>
+              <text x="616" y="72" fill="#8f8f8f" font-family="monospace" font-size="9" letter-spacing="1.2">TELEMETRY</text>
+              <rect x="616" y="84" width="168" height="48" rx="3" fill="#232323"/>
+              <text x="626" y="102" fill="#8f8f8f" font-family="monospace" font-size="8">BATTERY</text>
+              <text x="626" y="121" fill="#e6e6e6" font-family="monospace" font-size="14">87%</text>
+              <rect x="700" y="110" width="72" height="5" fill="#333"/>
+              <rect x="700" y="110" width="62" height="5" fill="#7ecf8a"/>
+              <rect x="616" y="142" width="168" height="48" rx="3" fill="#232323"/>
+              <text x="626" y="160" fill="#8f8f8f" font-family="monospace" font-size="8">SIGNAL</text>
+              <text x="626" y="179" fill="#e6e6e6" font-family="monospace" font-size="14">-62 dBm</text>
+              <rect x="616" y="200" width="168" height="48" rx="3" fill="#232323"/>
+              <text x="626" y="218" fill="#8f8f8f" font-family="monospace" font-size="8">DRIVE</text>
+              <text x="626" y="237" fill="#e6e6e6" font-family="monospace" font-size="14">1.2 m/s</text>
+              <text x="616" y="274" fill="#8f8f8f" font-family="monospace" font-size="8" letter-spacing="1">BATTERY HISTORY</text>
+              <rect x="616" y="290" width="14" height="40" fill="#3a3a3a"/>
+              <rect x="636" y="300" width="14" height="30" fill="#3a3a3a"/>
+              <rect x="656" y="284" width="14" height="46" fill="#3a3a3a"/>
+              <rect x="676" y="294" width="14" height="36" fill="#3a3a3a"/>
+              <rect x="696" y="278" width="14" height="52" fill="#3a3a3a"/>
+              <rect x="716" y="288" width="14" height="42" fill="#3a3a3a"/>
+              <rect x="736" y="270" width="14" height="60" fill="#7ecf8a"/>
+              <rect x="756" y="280" width="14" height="50" fill="#3a3a3a"/>
+              <line x1="616" y1="340" x2="784" y2="340" stroke="#333"/>
+              <text x="616" y="364" fill="#8f8f8f" font-family="monospace" font-size="8" letter-spacing="1">VERSION CHECK</text>
+              <rect x="616" y="374" width="168" height="34" rx="3" fill="#2a2320"/>
+              <text x="626" y="390" fill="#e0b35a" font-family="monospace" font-size="9">abc123 · frontend</text>
+              <text x="626" y="402" fill="#c85a5a" font-family="monospace" font-size="8">mismatch with rover</text>
+              <text x="616" y="432" fill="#6f6f6f" font-family="monospace" font-size="8">E-STOP REMAINS ENABLED</text>
+
+              <rect x="0" y="472" width="800" height="28" fill="#212121"/>
+              <text x="16" y="490" fill="#6f6f6f" font-family="monospace" font-size="8">SOCKETIO CONNECTED · RETRY 0 · QUEUE 0</text>
+              <text x="784" y="490" fill="#6f6f6f" font-family="monospace" font-size="8" text-anchor="end">LAST SYNC 00:12</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span class="fig-label fig-label-medium">Figure 1.</span>
+            <span class="fig-label fig-label-light">Figure.</span>
+            Mission Control, the operator interface for SJSU Robotics&rsquo; University Rover Challenge
+            team. React, Python, and Socket.IO, built for unreliable links and long field days.
+          </figcaption>
+        </figure>
+
+        <p class="additional-work">
+          <strong>Additional work.</strong> HTTP/1.1 server in C++ (multithreaded request handling,
+          gzip compression, load-tested at 100+ concurrent connections;
+          <a href="https://github.com/luong-anh/http-server" target="_blank" rel="noopener">source</a>);
+          embedded automated water tap (Arduino Nano, HC-SR04 sensing, relay-controlled actuation);
+          caching proxy server in C++
+          (<a href="https://github.com/luong-anh/caching-proxy-server" target="_blank" rel="noopener">source</a>).
+        </p>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading"><span class="section-number">2</span> Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Mission Control Software Team Member</span>
+            <span class="entry-date">Sep 2026&ndash;Present</span>
+          </div>
+          <p class="entry-org">SJSU Robotics &mdash; University Rover Challenge Team · San Jose, CA</p>
+          <ul>
+            <li>Built shared rich-text mission notes in React and Python with persistent storage,
+              Socket.IO synchronization, debounced autosave, idempotent retries, and reconnection
+              recovery.</li>
+            <li>Implemented Git commit checks across the frontend, rover, and base station to flag
+              version mismatches while preserving access to emergency-stop controls.</li>
+            <li>Developed a battery telemetry display with low-battery and stale-data detection;
+              wrote asynchronous Python CAN test code to send LED control frames over serial
+              without blocking the backend event loop.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading"><span class="section-number">3</span> Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">San Jose State University</span>
+            <span class="entry-date">Expected 2028</span>
+          </div>
+          <p class="entry-org">B.S. Software Engineering · GPA 3.68/4.0</p>
+          <p class="coursework"><span class="small-caps">Coursework:</span> Computer Architecture,
+            Applied Algorithms, Combinatorics.</p>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">De Anza College</span>
+            <span class="entry-date">2024&ndash;2026</span>
+          </div>
+          <p class="entry-org">A.S. Computer Science · GPA 3.67/4.0</p>
+          <p class="coursework"><span class="small-caps">Coursework:</span> Data Structures,
+            C++ Programming, Discrete Mathematics, x86 Assembly.</p>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading"><span class="section-number">4</span> Technical Skills</h2>
+        <dl class="skills">
+          <dt>Languages</dt>
+          <dd>C++, Python, JavaScript, Java, Rust, Go</dd>
+          <dt>Frameworks &amp; Libraries</dt>
+          <dd>React, Socket.IO, asyncio</dd>
+          <dt>Systems &amp; Networking</dt>
+          <dd>TCP/IP, HTTP/1.1, WebSockets, Unix sockets, multithreading, CAN, UART</dd>
+          <dt>Tools &amp; Platforms</dt>
+          <dd>Git, GitHub, Linux, Vite, Raspberry Pi, microcontrollers</dd>
+        </dl>
+      </section>
+
+      <section class="section references" id="references" aria-labelledby="references-heading">
+        <h2 id="references-heading"><span class="section-number">5</span> References</h2>
+        <ol>
+          <li><a href="https://github.com/luong-anh" target="_blank" rel="noopener">github.com/luong-anh</a></li>
+          <li><a href="https://linkedin.com/in/luonganh0128" target="_blank" rel="noopener">linkedin.com/in/luonganh0128</a></li>
+          <li><a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a></li>
+          <li><a href="https://github.com/luong-anh/http-server" target="_blank" rel="noopener">HTTP/1.1 server in C++</a></li>
+          <li><a href="https://github.com/luong-anh/caching-proxy-server" target="_blank" rel="noopener">Caching proxy server in C++</a></li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="paper-footer">
+      <span class="footer-preprint">Preprint · November 2026</span>
+      <span>Comments welcome: <a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a></span>
+    </footer>
+  </main>
+
+  <div class="proto-bar" role="region" aria-label="Prototype controls">
+    <div class="proto-top">
+      <button class="proto-arrow" type="button" data-dir="-1" aria-label="Previous preset">←</button>
+      <div class="proto-label"><strong id="proto-variant">A</strong> <span id="proto-name">Two-column paper</span></div>
+      <button class="proto-arrow" type="button" data-dir="1" aria-label="Next preset">→</button>
+    </div>
+    <div class="proto-state">
+      <span id="proto-state">two-col · medium · third</span>
+      <span class="proto-hint">← → cycle presets</span>
+    </div>
+    <div class="proto-controls">
+      <div class="proto-group" data-axis="layout">
+        <span class="proto-group-label">Layout</span>
+        <button class="proto-btn" type="button" data-value="two-col">Two-column</button>
+        <button class="proto-btn" type="button" data-value="single">Single</button>
+        <button class="proto-btn" type="button" data-value="margin">Margin</button>
+      </div>
+      <div class="proto-group" data-axis="furniture">
+        <span class="proto-group-label">Furniture</span>
+        <button class="proto-btn" type="button" data-value="light">Light</button>
+        <button class="proto-btn" type="button" data-value="medium">Medium</button>
+      </div>
+      <div class="proto-group" data-axis="voice">
+        <span class="proto-group-label">Voice</span>
+        <button class="proto-btn" type="button" data-value="first">First</button>
+        <button class="proto-btn" type="button" data-value="third">Third</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      A: { layout: "two-col", furniture: "medium", voice: "third", name: "Two-column paper" },
+      B: { layout: "single", furniture: "medium", voice: "first", name: "Single-column preprint" },
+      C: { layout: "margin", furniture: "light", voice: "first", name: "Annotated margin" }
+    };
+
+    const ALLOWED = {
+      layout: ["two-col", "single", "margin"],
+      furniture: ["light", "medium"],
+      voice: ["first", "third"]
+    };
+
+    const params = new URLSearchParams(location.search);
+    let variant = PRESETS[params.get("variant")] ? params.get("variant") : "A";
+    let preset = PRESETS[variant];
+
+    const state = {
+      layout: preset.layout,
+      furniture: preset.furniture,
+      voice: preset.voice
+    };
+
+    for (const axis of Object.keys(ALLOWED)) {
+      const raw = params.get(axis);
+      if (raw && ALLOWED[axis].includes(raw)) state[axis] = raw;
+    }
+
+    function isModified() {
+      return Object.keys(ALLOWED).some((axis) => state[axis] !== preset[axis]);
+    }
+
+    function syncURL() {
+      const next = new URLSearchParams();
+      next.set("variant", variant);
+      for (const axis of Object.keys(ALLOWED)) {
+        if (state[axis] !== preset[axis]) next.set(axis, state[axis]);
+      }
+      const qs = next.toString();
+      try {
+        history.replaceState(null, "", qs ? "?" + qs : location.pathname);
+      } catch (_) {
+        // file:// contexts may refuse URL updates; the prototype still works.
+      }
+    }
+
+    function apply() {
+      document.body.dataset.variant = variant;
+      document.body.dataset.layout = state.layout;
+      document.body.dataset.furniture = state.furniture;
+      document.body.dataset.voice = state.voice;
+
+      document.getElementById("proto-variant").textContent = variant;
+      document.getElementById("proto-name").textContent = preset.name + (isModified() ? " · modified" : "");
+      document.getElementById("proto-state").textContent =
+        state.layout + " · " + state.furniture + " · " + state.voice;
+
+      document.querySelectorAll(".proto-group").forEach((group) => {
+        const axis = group.dataset.axis;
+        group.querySelectorAll(".proto-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.value === state[axis]));
+        });
+      });
+    }
+
+    function cycle(dir) {
+      const keys = Object.keys(PRESETS);
+      const index = keys.indexOf(variant);
+      variant = keys[(index + dir + keys.length) % keys.length];
+      preset = PRESETS[variant];
+      state.layout = preset.layout;
+      state.furniture = preset.furniture;
+      state.voice = preset.voice;
+      syncURL();
+      apply();
+    }
+
+    document.querySelectorAll(".proto-arrow").forEach((btn) => {
+      btn.addEventListener("click", () => cycle(Number(btn.dataset.dir)));
+    });
+
+    document.querySelectorAll(".proto-group").forEach((group) => {
+      group.addEventListener("click", (event) => {
+        const btn = event.target.closest(".proto-btn");
+        if (!btn) return;
+        state[group.dataset.axis] = btn.dataset.value;
+        syncURL();
+        apply();
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const el = document.activeElement;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        cycle(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        cycle(1);
+      }
+    });
+
+    syncURL();
+    apply();
+  </script>
+</body>
+</html>
