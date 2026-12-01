@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anh Luong — Software Engineering Portfolio</title>
+  <meta name="description" content="Anh Luong is a software engineering student at San Jose State University building systems from the socket layer up. Seeking a Summer 2027 software engineering internship.">
+  <meta name="author" content="Anh Luong">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#e8e2d5">
+  <meta property="og:title" content="Anh Luong — Software Engineering Portfolio">
+  <meta property="og:description" content="Systems, networking, embedded firmware, and robotics. B.S. Software Engineering at San Jose State University. Seeking a Summer 2027 internship.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="paper" id="main">
+    <header class="title-block">
+      <p class="preprint">Preprint · November 2026</p>
+      <h1 class="paper-title">Anh Luong</h1>
+      <p class="paper-subtitle">Building systems from the socket layer up</p>
+      <div class="byline">
+        <p>B.S. Software Engineering, San Jose State University <span class="nowrap byline-location"><span class="sep">·</span> San Jose, CA</span></p>
+        <p>
+          <a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a>
+          <span class="sep">·</span>
+          <a href="https://github.com/luong-anh" target="_blank" rel="me noopener">GitHub</a>
+          <span class="sep">·</span>
+          <a href="https://linkedin.com/in/luonganh0128" target="_blank" rel="me noopener">LinkedIn</a>
+          <span class="sep">·</span>
+          <button class="print-button" type="button" onclick="window.print()">Print</button>
+        </p>
+      </div>
+    </header>
+
+    <section class="abstract" aria-labelledby="abstract-heading">
+      <h2 class="abstract-heading" id="abstract-heading">Abstract</h2>
+      <p class="abstract-text">
+        I&rsquo;m a software engineering student at San Jose State University. I build systems
+        from the socket layer up: a multithreaded HTTP/1.1 server in C++, firmware for an
+        automated water tap, and mission-control tooling for SJSU Robotics&rsquo; University
+        Rover Challenge team. My work sits where low-level correctness meets the people who
+        have to use the thing. I&rsquo;m looking for a Summer 2027 software engineering internship.
+      </p>
+      <p class="keywords">
+        <span class="label">Keywords:</span>
+        systems programming · distributed systems · embedded firmware · full-stack development · robotics
+      </p>
+      <p class="availability">
+        <span class="label">Availability:</span>
+        <strong>Summer 2027 software engineering internship</strong>
+      </p>
+    </section>
+
+    <section class="section selected-work" id="selected-work" aria-labelledby="selected-work-heading">
+      <h2 id="selected-work-heading"><span class="section-number">1</span> Selected Work</h2>
+
+      <figure class="figure">
+        <div class="figure-frame">
+          <img
+            src="assets/mission-control-drive-1600.jpg"
+            srcset="assets/mission-control-drive-800.jpg 800w, assets/mission-control-drive-1600.jpg 1600w"
+            sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 900px) calc(100vw - 88px), 936px"
+            width="1600"
+            height="582"
+            alt="Screenshot of the Mission Control Drive tab: a 3D map of San Jose State University with a blue rover marker and GPS controls on the left, and a reddish Mars-like camera feed on the right.">
+        </div>
+        <figcaption>
+          <span class="fig-label">Figure 1.</span>
+          The Drive tab of Mission Control, the operator interface for SJSU Robotics&rsquo;
+          University Rover Challenge team. A live map and rover position sit beside the camera
+          feed; React, Python, and Socket.IO keep the interface usable over an unreliable field link.
+        </figcaption>
+      </figure>
+
+      <p class="additional-work">
+        <strong>Additional work.</strong> HTTP/1.1 server in C++ with Unix sockets, persistent
+        connections, multithreaded request handling, and gzip compression that cuts response
+        sizes by up to 70%; load-tested at 100+ concurrent connections
+        (<a href="https://github.com/luong-anh/http-server" target="_blank" rel="noopener">source</a>).
+        Embedded automated water tap built on Arduino Nano firmware with HC-SR04 sensing and
+        relay-controlled actuation, later selected by the instructor as a reference for future
+        course sections. Caching proxy server in C++.
+      </p>
+    </section>
+
+    <div class="paper-columns">
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading"><span class="section-number">2</span> Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Mission Control Software Team Member</span>
+            <span class="entry-date">Sep 2026&ndash;Present</span>
+          </div>
+          <p class="entry-org">SJSU Robotics &mdash; University Rover Challenge Team <span class="nowrap"><span class="sep">·</span> San Jose, CA</span></p>
+          <ul>
+            <li>Built shared rich-text mission notes in React and Python with persistent storage,
+              Socket.IO synchronization, debounced autosave, idempotent retries, and reconnection
+              recovery.</li>
+            <li>Implemented Git commit checks across the frontend, rover, and base station to flag
+              version mismatches while preserving access to emergency-stop controls.</li>
+            <li>Developed a battery telemetry display with low-battery and stale-data detection;
+              wrote asynchronous Python CAN test code to send LED control frames over serial
+              without blocking the backend event loop.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading"><span class="section-number">3</span> Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">San Jose State University</span>
+            <span class="entry-date">Expected 2028</span>
+          </div>
+          <p class="entry-org">B.S. Software Engineering <span class="sep">·</span> GPA 3.68/4.0</p>
+          <p class="coursework"><span class="small-caps">Coursework:</span> Computer Architecture,
+            Applied Algorithms, Combinatorics.</p>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">De Anza College</span>
+            <span class="entry-date">2024&ndash;2026</span>
+          </div>
+          <p class="entry-org">A.S. Computer Science <span class="sep">·</span> GPA 3.67/4.0</p>
+          <p class="coursework"><span class="small-caps">Coursework:</span> Data Structures,
+            C++ Programming, Discrete Mathematics, x86 Assembly.</p>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading"><span class="section-number">4</span> Technical Skills</h2>
+        <dl class="skills">
+          <dt>Languages</dt>
+          <dd>C++, Python, JavaScript, Java, Rust, Go</dd>
+          <dt>Frameworks &amp; Libraries</dt>
+          <dd>React, Socket.IO, asyncio</dd>
+          <dt>Systems &amp; Networking</dt>
+          <dd>TCP/IP, HTTP/1.1, WebSockets, Unix sockets, multithreading, CAN, UART</dd>
+          <dt>Tools &amp; Platforms</dt>
+          <dd>Git, GitHub, Linux, Vite, Raspberry Pi, microcontrollers</dd>
+        </dl>
+      </section>
+
+      <section class="section references" id="references" aria-labelledby="references-heading">
+        <h2 id="references-heading"><span class="section-number">5</span> References</h2>
+        <ol>
+          <li><a href="https://github.com/luong-anh" target="_blank" rel="noopener">github.com/luong-anh</a> — code and projects</li>
+          <li><a href="https://linkedin.com/in/luonganh0128" target="_blank" rel="me noopener">linkedin.com/in/luonganh0128</a></li>
+          <li><a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a></li>
+          <li><a href="https://github.com/luong-anh/http-server" target="_blank" rel="noopener">HTTP/1.1 server in C++</a> — source</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="paper-footer">
+      <span>Typeset in the browser</span>
+      <span>Comments welcome: <a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a></span>
+    </footer>
+
+    <p class="print-links">
+      <a href="https://github.com/luong-anh">github.com/luong-anh</a> ·
+      <a href="https://linkedin.com/in/luonganh0128">linkedin.com/in/luonganh0128</a> ·
+      <a href="https://github.com/luong-anh/http-server">github.com/luong-anh/http-server</a>
+    </p>
+  </main>
+</body>
+</html>
