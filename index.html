@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#e8e2d5">
   <meta property="og:title" content="Anh Luong — Software Engineering Portfolio">
-  <meta property="og:description" content="Systems, networking, embedded firmware, and robotics. B.S. Software Engineering at San Jose State University. Seeking a Summer 2027 internship.">
+  <meta property="og:description" content="Systems, networking, embedded firmware, robotics, and formal verification. B.S. Software Engineering at San Jose State University. Seeking a Summer 2027 internship.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://luong-anh.github.io/Portfolio/">
   <meta property="og:image" content="https://luong-anh.github.io/Portfolio/assets/mission-control-drive-1600.jpg">
@@ -22,7 +22,7 @@
 <body>
   <main class="paper" id="main">
     <header class="title-block">
-      <p class="preprint">Preprint · November 2026</p>
+      <p class="preprint">Preprint · December 2026</p>
       <h1 class="paper-title">Anh Luong</h1>
       <p class="paper-subtitle">Building systems from the socket layer up</p>
       <div class="byline">
@@ -51,12 +51,12 @@
         I&rsquo;m a software engineering student at San Jose State University. I build systems
         from the socket layer up: a multithreaded HTTP/1.1 server in C++, firmware for an
         automated water tap, and mission-control tooling for SJSU Robotics&rsquo; University
-        Rover Challenge team. My work sits where low-level correctness meets the people who
-        have to use the thing. I&rsquo;m looking for a Summer 2027 software engineering internship.
+        Rover Challenge team. I also directed an AI research project in graph theory,
+        using Lean 4 for formal verification. I&rsquo;m looking for a Summer 2027 software engineering internship.
       </p>
       <p class="keywords">
         <span class="label">Keywords:</span>
-        systems programming · distributed systems · embedded firmware · full-stack development · robotics
+        systems programming · distributed systems · embedded firmware · full-stack development · robotics · formal verification
       </p>
       <p class="availability">
         <span class="label">Availability:</span>
@@ -82,6 +82,32 @@
           The Drive tab of Mission Control, the operator interface for SJSU Robotics&rsquo;
           University Rover Challenge team. A live map and rover position sit beside the camera
           feed; React, Python, and Socket.IO keep the interface usable over an unreliable field link.
+        </figcaption>
+      </figure>
+
+      <figure class="figure linial">
+        <div class="graph">
+          <h3>46 vertices, at most 34 leaves</h3>
+          <img src="assets/linial-degree-9.svg" width="680" height="222"
+            alt="Two 23-vertex blocks joined by three edges. A maximum-leaf spanning tree uses the middle edge and has 17 leaves in each block.">
+          <div class="legend" aria-hidden="true">
+            <span>Leaf</span><span>Tree edge</span><span>Other edge</span>
+          </div>
+          <p>As the degree-9 graphs grow, the maximum share of vertices that can be leaves
+            approaches 16/23 (69.6%), below Linial&rsquo;s predicted 70%.</p>
+        </div>
+        <figcaption>
+          <span class="fig-label">Figure 2.</span>
+          <strong>Counterexamples to Linial&rsquo;s spanning tree conjecture.</strong>
+          Linial predicted how many leaves a spanning tree could guarantee based on the minimum
+          degree of the graph. I directed the research, set its scope, and maintained the repository.
+          AI generated the counterexample constructions and proofs, and Lean 4 verified the formal
+          proofs. The constructions refute the conjecture for every minimum degree of 9 or higher.
+          <span class="project-links">
+            <a href="https://github.com/luong-anh/linial-counterexamples" target="_blank" rel="noopener">Source code</a>
+            <a href="https://github.com/luong-anh/linial-counterexamples/blob/main/paper/manuscript.pdf" target="_blank" rel="noopener">Manuscript (PDF)</a>
+            <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000107" target="_blank" rel="noopener">Palomar verification record</a>
+          </span>
         </figcaption>
       </figure>
 

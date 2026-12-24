@@ -263,6 +263,69 @@ a:focus-visible,
   letter-spacing: 0.04em;
 }
 
+.linial {
+  margin-top: 1.6rem;
+}
+
+.graph {
+  border: 1px solid #aca28e;
+  padding: 1.2em 0.5em;
+  text-align: center;
+}
+
+.graph h3 {
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: 400;
+}
+
+.graph img {
+  display: block;
+  width: 100%;
+  max-width: 740px;
+  height: auto;
+  margin: 0.75em auto;
+}
+
+.legend,
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1.2em;
+  margin-top: 0.5em;
+}
+
+.legend {
+  justify-content: center;
+  font-size: 0.8em;
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 1.6em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  border-top: 2px solid var(--ink);
+}
+
+.legend span:first-child::before {
+  width: 0;
+  border: 0.36em solid #902c2c;
+  border-radius: 50%;
+}
+
+.legend span:last-child::before {
+  border-top: 1px solid #aca28e;
+}
+
+.graph p {
+  max-width: 68ch;
+  margin: 0.6em auto 0;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
 .additional-work {
   margin: 0.85rem 0 0;
   padding-top: 0.65rem;
@@ -640,6 +703,39 @@ a:focus-visible,
 
   .selected-work {
     margin-bottom: 3.5mm;
+  }
+
+  .selected-work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5mm;
+  }
+
+  .selected-work h2,
+  .additional-work {
+    grid-column: 1 / -1;
+  }
+
+  .linial {
+    margin: 0;
+  }
+
+  .graph {
+    font-size: 7pt;
+    padding: 1mm;
+  }
+
+  .graph img {
+    max-width: 66mm;
+    margin: 0 auto;
+  }
+
+  .legend {
+    margin: 0;
+  }
+
+  .graph p {
+    margin-top: 0.2em;
   }
 
   .figure-frame {

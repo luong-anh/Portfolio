@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 222">
+  <title>A maximum-leaf spanning tree in a 46-vertex graph</title>
+  <desc>Two mirrored 23-vertex blocks have three connecting edges. The tree uses the middle edge and has 17 leaves in each block.</desc>
+  <style>
+    path { fill: none; stroke: #bdb6a7; stroke-width: 0.85; }
+    .tree { stroke: #26231e; stroke-width: 2.4; }
+    circle { stroke: #fbf8f0; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <g id="block">
+      <!-- Other edges, grouped by their starting vertex. -->
+      <path d="M312 111L294 62 M312 111L294 160 M312 111L242 65 M312 111L242 157 M312 111L271 24 M312 111L271 198 M312 111L220 82
+        M294 62L294 160 M294 62L242 65 M294 62L242 157 M294 62L271 24 M294 62L271 198 M294 62L220 82
+        M294 160L242 65 M294 160L242 157 M294 160L271 24 M294 160L271 198 M294 160L220 82
+        M242 65L242 157 M242 65L271 24 M242 65L271 198 M242 65L220 82 M242 65L193 111
+        M242 157L271 24 M242 157L271 198 M242 157L220 82 M242 157L193 111
+        M271 24L271 198 M271 24L220 82 M271 24L193 111
+        M271 198L220 82 M271 198L193 111
+        M220 82L193 111
+        M193 111L166 202
+        M151 64L151 158 M151 64L166 202
+        M151 158L57 55 M151 158L43 94 M151 158L94 82
+        M166 202L108 183 M166 202L99 37 M166 202L71 168 M166 202L138 15 M166 202L32 141 M166 202L77 125
+        M40 12L108 183 M40 12L99 37 M40 12L71 168 M40 12L138 15 M40 12L43 94 M40 12L32 141 M40 12L77 125 M40 12L94 82
+        M108 183L71 168 M108 183L138 15 M108 183L43 94 M108 183L32 141 M108 183L77 125 M108 183L94 82
+        M99 37L71 168 M99 37L138 15 M99 37L43 94 M99 37L32 141 M99 37L77 125 M99 37L94 82
+        M57 55L71 168 M57 55L138 15 M57 55L43 94 M57 55L32 141 M57 55L77 125 M57 55L94 82
+        M71 168L32 141 M71 168L77 125 M71 168L94 82
+        M138 15L32 141 M138 15L77 125 M138 15L94 82
+        M43 94L32 141 M43 94L77 125 M43 94L94 82"/>
+      <path class="tree" d="M312 111L252 111
+        M294 62L252 111
+        M294 160L252 111
+        M252 111L242 65 M252 111L242 157 M252 111L271 24 M252 111L271 198 M252 111L220 82 M252 111L193 111
+        M193 111L151 64 M193 111L151 158
+        M151 64L99 37 M151 64L57 55 M151 64L138 15 M151 64L43 94 M151 64L77 125 M151 64L94 82
+        M151 158L166 202 M151 158L108 183 M151 158L71 168 M151 158L32 141
+        M40 12L57 55"/>
+      <g fill="#26231e">
+        <circle cx="312" cy="111" r="5"/>
+        <circle cx="252" cy="111" r="5"/>
+        <circle cx="193" cy="111" r="5"/>
+        <circle cx="151" cy="64" r="5"/>
+        <circle cx="151" cy="158" r="5"/>
+        <circle cx="57" cy="55" r="5"/>
+      </g>
+      <g fill="#902c2c">
+        <circle cx="294" cy="62" r="6.3"/>
+        <circle cx="294" cy="160" r="6.3"/>
+        <circle cx="242" cy="65" r="6.3"/>
+        <circle cx="242" cy="157" r="6.3"/>
+        <circle cx="271" cy="24" r="6.3"/>
+        <circle cx="271" cy="198" r="6.3"/>
+        <circle cx="220" cy="82" r="6.3"/>
+        <circle cx="166" cy="202" r="6.3"/>
+        <circle cx="40" cy="12" r="6.3"/>
+        <circle cx="108" cy="183" r="6.3"/>
+        <circle cx="99" cy="37" r="6.3"/>
+        <circle cx="71" cy="168" r="6.3"/>
+        <circle cx="138" cy="15" r="6.3"/>
+        <circle cx="43" cy="94" r="6.3"/>
+        <circle cx="32" cy="141" r="6.3"/>
+        <circle cx="77" cy="125" r="6.3"/>
+        <circle cx="94" cy="82" r="6.3"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M294 62H386 M294 160H386"/>
+  <path class="tree" d="M312 111H368"/>
+  <use href="#block"/>
+  <use href="#block" transform="translate(680 0) scale(-1 1)"/>
+</svg>
