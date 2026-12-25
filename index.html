@@ -7,7 +7,7 @@
   <meta name="description" content="Anh Luong is a software engineering student at San Jose State University building systems from the socket layer up. Seeking a Summer 2027 software engineering internship.">
   <meta name="author" content="Anh Luong">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#e8e2d5">
+  <meta name="theme-color" content="#fbf9f3">
   <meta property="og:title" content="Anh Luong — Software Engineering Portfolio">
   <meta property="og:description" content="Systems, networking, embedded firmware, robotics, and formal verification. B.S. Software Engineering at San Jose State University. Seeking a Summer 2027 internship.">
   <meta property="og:type" content="website">
@@ -20,111 +20,68 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="paper" id="main">
-    <header class="title-block">
-      <p class="preprint">Preprint · December 2026</p>
-      <h1 class="paper-title">Anh Luong</h1>
-      <p class="paper-subtitle">Building systems from the socket layer up</p>
-      <div class="byline">
-        <p>B.S. Software Engineering, San Jose State University <span class="nowrap byline-location"><span class="sep">·</span> San Jose, CA</span></p>
-        <p>
-          <span class="byline-emails">
-            <a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a>
-            <span class="sep">·</span>
-            <a href="mailto:anh.t.luong@sjsu.edu">anh.t.luong@sjsu.edu</a>
-          </span>
-          <span class="byline-sep"><span class="sep">·</span></span>
-          <span class="byline-links">
-            <a href="https://github.com/luong-anh" target="_blank" rel="me noopener">GitHub</a>
-            <span class="sep">·</span>
-            <a href="https://linkedin.com/in/luonganh0128" target="_blank" rel="me noopener">LinkedIn</a>
-            <span class="sep">·</span>
-            <button class="print-button" type="button" onclick="window.print()">Print</button>
-          </span>
-        </p>
+  <main id="main">
+    <header>
+      <div class="topline">
+        <p class="label">Seeking a Summer 2027 internship</p>
+        <nav aria-label="Contact">
+          <a href="https://github.com/luong-anh" rel="me">GitHub ↗</a>
+          <a href="https://linkedin.com/in/luonganh0128" rel="me">LinkedIn ↗</a>
+          <a href="mailto:luonganh0128@gmail.com">Email ↗</a>
+        </nav>
+      </div>
+      <div class="masthead">
+        <h1>Anh Luong</h1>
+        <p>I study software engineering at San Jose State University. I build networked systems and software for robots.</p>
       </div>
     </header>
 
-    <section class="abstract" aria-labelledby="abstract-heading">
-      <h2 class="abstract-heading" id="abstract-heading">Abstract</h2>
-      <p class="abstract-text">
-        I&rsquo;m a software engineering student at San Jose State University. I build systems
-        from the socket layer up: a multithreaded HTTP/1.1 server in C++, firmware for an
-        automated water tap, and mission-control tooling for SJSU Robotics&rsquo; University
-        Rover Challenge team. I also directed an AI research project in graph theory,
-        using Lean 4 for formal verification. I&rsquo;m looking for a Summer 2027 software engineering internship.
-      </p>
-      <p class="keywords">
-        <span class="label">Keywords:</span>
-        systems programming · distributed systems · embedded firmware · full-stack development · robotics · formal verification
-      </p>
-      <p class="availability">
-        <span class="label">Availability:</span>
-        <strong>Summer 2027 software engineering internship</strong>
-      </p>
-    </section>
-
-    <section class="section selected-work" id="selected-work" aria-labelledby="selected-work-heading">
-      <h2 id="selected-work-heading"><span class="section-number">1</span> Selected Work</h2>
-
-      <figure class="figure">
-        <div class="figure-frame">
-          <img
-            src="assets/mission-control-drive-1600.jpg"
+    <section id="selected-work" aria-labelledby="selected-work-heading">
+      <h2 id="selected-work-heading">Selected work</h2>
+      <div class="projects">
+        <article>
+          <img src="assets/mission-control-drive-1600.jpg"
             srcset="assets/mission-control-drive-800.jpg 800w, assets/mission-control-drive-1600.jpg 1600w"
-            sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 900px) calc(100vw - 88px), 936px"
-            width="1600"
-            height="582"
-            alt="Screenshot of the Mission Control Drive tab: a 3D map of San Jose State University with a blue rover marker and GPS controls on the left, and a reddish Mars-like camera feed on the right.">
-        </div>
-        <figcaption>
-          <span class="fig-label">Figure 1.</span>
-          The Drive tab of Mission Control, the operator interface for SJSU Robotics&rsquo;
-          University Rover Challenge team. A live map and rover position sit beside the camera
-          feed; React, Python, and Socket.IO keep the interface usable over an unreliable field link.
-        </figcaption>
-      </figure>
+            sizes="(max-width: 680px) 89vw, (max-width: 1260px) calc(44vw - 30px), 525px"
+            width="1600" height="582"
+            alt="Mission Control’s Drive tab shows the rover on a map beside its camera feed.">
+          <p class="label">01 &nbsp; / &nbsp; Robotics</p>
+          <h3>Mission Control</h3>
+          <p>I built shared mission notes that recover after a dropped connection, battery alerts, and version checks for the SJSU Robotics rover.</p>
+          <div class="links"><a href="#experience">My role on the team ↓</a></div>
+        </article>
 
-      <figure class="figure linial">
-        <div class="graph">
-          <h3>46 vertices, at most 34 leaves</h3>
-          <img src="assets/linial-degree-9.svg" width="680" height="222"
-            alt="Two 23-vertex blocks joined by three edges. A maximum-leaf spanning tree uses the middle edge and has 17 leaves in each block.">
-          <div class="legend" aria-hidden="true">
-            <span>Leaf</span><span>Tree edge</span><span>Other edge</span>
+        <article>
+          <img class="graph" src="assets/linial-degree-9.svg" width="680" height="222"
+            alt="A 46-vertex graph with at most 34 leaves in a spanning tree. Red dots mark the leaves.">
+          <p class="label">02 &nbsp; / &nbsp; Graph theory</p>
+          <h3>Linial’s conjecture</h3>
+          <p>I directed an AI research project that found counterexamples to Linial’s spanning tree conjecture for every minimum degree of 9 or higher. AI generated the constructions and proofs. Lean 4 verified the formal proofs.</p>
+          <div class="links">
+            <a href="https://hexagonmath.org/2612.07341v1">Read the paper ↗</a>
+            <a href="https://github.com/luong-anh/linial-counterexamples">Source ↗</a>
+            <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000107">Verification ↗</a>
           </div>
-          <p>As the degree-9 graphs grow, the maximum share of vertices that can be leaves
-            approaches 16/23 (69.6%), below Linial&rsquo;s predicted 70%.</p>
-        </div>
-        <figcaption>
-          <span class="fig-label">Figure 2.</span>
-          <strong>Counterexamples to Linial&rsquo;s spanning tree conjecture.</strong>
-          Linial predicted how many leaves a spanning tree could guarantee based on the minimum
-          degree of the graph. I directed the research, set its scope, and maintained the repository.
-          AI generated the counterexample constructions and proofs, and Lean 4 verified the formal
-          proofs. The constructions refute the conjecture for every minimum degree of 9 or higher.
-          <span class="project-links">
-            <a href="https://github.com/luong-anh/linial-counterexamples" target="_blank" rel="noopener">Source code</a>
-            <a href="https://hexagonmath.org/2612.07341v1" target="_blank" rel="noopener">Preprint on Hexagon</a>
-            <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000107" target="_blank" rel="noopener">Palomar verification record</a>
-          </span>
-        </figcaption>
-      </figure>
+        </article>
 
-      <p class="additional-work">
-        <strong>Additional work.</strong> HTTP/1.1 server in C++ with Unix sockets, persistent
-        connections, multithreaded request handling, and gzip compression that cuts response
-        sizes by up to 70%; load-tested at 100+ concurrent connections
-        (<a href="https://github.com/luong-anh/http-server" target="_blank" rel="noopener">source</a>).
-        Embedded automated water tap built on Arduino Nano firmware with HC-SR04 sensing and
-        relay-controlled actuation, later selected by the instructor as a reference for future
-        course sections. Caching proxy server in C++.
-      </p>
+        <article>
+          <p class="label">03 &nbsp; / &nbsp; Systems</p>
+          <h3>HTTP/1.1 server</h3>
+          <p>I built a multithreaded C++ server with Unix sockets and persistent connections. It handled 100+ concurrent connections in load tests. Gzip cut response sizes by up to 70%. I also built a caching proxy server in C++.</p>
+          <div class="links"><a href="https://github.com/luong-anh/http-server">View source ↗</a></div>
+        </article>
+
+        <article>
+          <p class="label">04 &nbsp; / &nbsp; Firmware</p>
+          <h3>Water tap</h3>
+          <p>I wrote Arduino Nano firmware that reads an HC-SR04 ultrasonic sensor and switches a relay to control water flow. My instructor chose the project as a reference for future classes.</p>
+        </article>
+      </div>
     </section>
 
-    <div class="paper-columns">
+    <div class="background">
       <section class="section" id="experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading"><span class="section-number">2</span> Experience</h2>
+        <h2 id="experience-heading">Experience</h2>
         <div class="entry">
           <div class="entry-head">
             <span class="entry-title">Mission Control Software Team Member</span>
@@ -145,7 +102,7 @@
       </section>
 
       <section class="section" id="education" aria-labelledby="education-heading">
-        <h2 id="education-heading"><span class="section-number">3</span> Education</h2>
+        <h2 id="education-heading">Education</h2>
         <div class="entry">
           <div class="entry-head">
             <span class="entry-title">San Jose State University</span>
@@ -168,7 +125,7 @@
       </section>
 
       <section class="section" id="skills" aria-labelledby="skills-heading">
-        <h2 id="skills-heading"><span class="section-number">4</span> Technical Skills</h2>
+        <h2 id="skills-heading">Technical skills</h2>
         <dl class="skills">
           <dt>Languages</dt>
           <dd>C++, Python, JavaScript, Java, Rust, Go</dd>
@@ -181,28 +138,14 @@
         </dl>
       </section>
 
-      <section class="section references" id="references" aria-labelledby="references-heading">
-        <h2 id="references-heading"><span class="section-number">5</span> References</h2>
-        <ol>
-          <li><a href="https://github.com/luong-anh" target="_blank" rel="noopener">github.com/luong-anh</a> — code and projects</li>
-          <li><a href="https://linkedin.com/in/luonganh0128" target="_blank" rel="me noopener">linkedin.com/in/luonganh0128</a></li>
-          <li><a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a></li>
-          <li><a href="mailto:anh.t.luong@sjsu.edu">anh.t.luong@sjsu.edu</a></li>
-          <li><a href="https://github.com/luong-anh/http-server" target="_blank" rel="noopener">HTTP/1.1 server in C++</a> — source</li>
-        </ol>
-      </section>
     </div>
 
-    <footer class="paper-footer">
-      <span>Typeset in the browser</span>
-      <span>Comments welcome: <a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a> · <a href="mailto:anh.t.luong@sjsu.edu">anh.t.luong@sjsu.edu</a></span>
+    <footer>
+      <a href="mailto:luonganh0128@gmail.com">luonganh0128@gmail.com</a>
+      <a href="mailto:anh.t.luong@sjsu.edu">anh.t.luong@sjsu.edu</a>
+      <button type="button" onclick="window.print()">Print</button>
+      <a href="#main">Back to top ↑</a>
     </footer>
-
-    <p class="print-links">
-      <a href="https://github.com/luong-anh">github.com/luong-anh</a> ·
-      <a href="https://linkedin.com/in/luonganh0128">linkedin.com/in/luonganh0128</a> ·
-      <a href="https://github.com/luong-anh/http-server">github.com/luong-anh/http-server</a>
-    </p>
   </main>
 </body>
 </html>
